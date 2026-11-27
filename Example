@@ -1,0 +1,90 @@
+
+# # class Student:
+# #     def __init__(self, name, roll_number, marks):
+# #         self.name = name
+# #         self.roll_number = roll_number
+# #         self.marks = marks
+
+# #     def display_details(self):
+# #         print("Name:", self.name)
+# #         print("Roll Number:", self.roll_number)
+# #         print("Marks:", self.marks)
+
+
+# # s1 = Student("Ashu", 101, 85)
+# # s2 = Student("Tejal", 102, 90)
+# # s3 = Student("Manu", 103, 95)
+
+# # s1.display_details()
+# # s2.display_details()
+# # s3.display_details()
+
+
+# class BankAccount():
+#     def __init__(self, name, balance):
+#         self.name = name
+#         self.__balance = balance
+
+#     def deposit(self, amount):
+#         if amount > 0:
+#             self.__balance += amount
+#             print("Amount deposited successfully.")
+#         else:
+#             print("Invalid deposit amount.")
+
+#     def withdraw(self, amount):
+#         if amount <= 0:
+#             print("Invalid withdrawal amount.")
+#         elif amount <= self.__balance:
+#             self.__balance -= amount
+#             print("Amount withdrawn successfully.")
+#         else:
+#             print("Insufficient balance!")
+
+#     def display_balance(self):
+#         print("Account Holder:", self.name)
+#         print("Available Balance:", self.__balance)
+
+
+
+# account1 = BankAccount("Ruhini", 5000)
+
+# account1.display_balance()
+
+# account1.deposit(2000)
+# account1.display_balance()
+
+# account1.withdraw(3000)
+# account1.display_balance()
+
+# account1.withdraw(5000)
+# account1.display_balance()
+
+
+class Employee:
+    def __init__(self, name, employee_id, salary):
+        self.name = name
+        self.employee_id = employee_id
+        self.salary = salary
+
+    def display_employee(self):
+        print("Employee Name:", self.name)
+        print("Employee ID:", self.employee_id)
+        print("Salary:", self.salary)
+
+
+
+class Manager(Employee):
+    def __init__(self, name, employee_id, salary, department):
+        super().__init__(name, employee_id, salary)
+        self.department = department
+
+    def display_manager(self):
+        self.display_employee()
+        print("Department:", self.department)
+
+
+
+manager1 = Manager("Rahul", 101, 50000, "IT")
+
+manager1.display_manager()
