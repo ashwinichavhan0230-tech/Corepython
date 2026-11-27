@@ -1,0 +1,32 @@
+#Duck Overloading
+class Dog:
+    def sound(self):
+        print("Dog barks")
+
+class Cat:
+    def sound(self):
+        print("Cat meows")
+
+def animal_sound(obj):
+    obj.sound()
+
+d = Dog()
+c = Cat()
+
+animal_sound(d)
+animal_sound(c)
+------------------------------------------------------------------------------------------
+#Operator Overloading
+class Student:
+    def __init__(self, marks):
+        self.marks = marks
+
+    def __add__(self, other):
+        return self.marks + other.marks
+
+s1 = Student(80)
+s2 = Student(90)
+
+------------------------------------------------------------------------------------
+
+print(s1 + s2)
