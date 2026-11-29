@@ -1,0 +1,57 @@
+Duck Typing
+
+class Dog:
+    def sound(self):
+        print("Dog barks")
+
+class Cat:
+    def sound(self):
+        print("Cat meows")
+
+def animal_sound(obj):
+    obj.sound()
+
+d = Dog()
+c = Cat()
+
+animal_sound(d)
+animal_sound(c)
+
+------------------------------------------------------------------
+Method Overriding with Multiple Child Classes
+class Vehicle:
+    def start(self):
+        print("Vehicle is starting")
+
+class Car(Vehicle):
+    def start(self):
+        print("Car starts with a key")
+
+class Bike(Vehicle):
+    def start(self):
+        print("Bike starts with a button")
+
+class Bus(Vehicle):
+    def start(self):
+        print("Bus starts with a key")
+
+vehicles = [Car(), Bike(), Bus()]
+
+for v in vehicles:
+    v.start()
+---------------------------------------------------------------------
+Operator Overloading
+
+class Addition:
+    def __init__(self, a):
+        self.a = a
+
+    def __add__(self, other):
+        return self.a + other.a
+
+obj1 = Addition(10)
+obj2 = Addition(20)
+
+------------------------------------------------------------------------------
+
+print(obj1 + obj2)
