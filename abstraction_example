@@ -1,0 +1,49 @@
+Bank Example
+from abc import ABC, abstractmethod
+
+class Bank(ABC):
+    @abstractmethod
+    def interest(self):
+        pass
+
+class SBI(Bank):
+    def interest(self):
+        print("SBI interest rate is 7%")
+
+b = SBI()
+b.interest()
+-------------------------------------------------
+Animal Example
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+d = Dog()
+d.sound()
+
+------------------------------------------------------
+
+Employee Example
+from abc import ABC, abstractmethod
+
+class Employee(ABC):
+    @abstractmethod
+    def salary(self):
+        pass
+
+class Manager(Employee):
+    def salary(self):
+        print("Manager salary is 50000")
+
+e = Manager()
+e.salary()
+
+-----------------------------------------------------------------------
+
