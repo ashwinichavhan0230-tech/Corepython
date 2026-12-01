@@ -1,0 +1,76 @@
+#-----Example-----------------------------------------------
+# try:
+#     a=10
+#     b=0
+#     print(a/b)
+
+# except ZeroDivisionError:
+#     print("Cannot divide by zero")
+
+# finally:
+#     ("program completed")
+
+#---user input----------------------------------------------
+# try:
+#     num = int(input("enter a number:"))
+#     print("number:,num")    
+
+# except ValueError:
+#     print("please enter a vaild number")
+
+# finally:
+#     print("Thank you")
+   # OUTPUT
+    #enter a number:3
+    # number:,num
+    # Thank you
+
+    # enter a number:abc
+    # please enter a vaild number
+    # Thank you
+#---------------------------------------------------------------------
+# try:
+#     a=int(input("enter 1st number"))
+#     b=int(input("enter 2nd number"))
+#     print(a/b)
+# except ValueError:
+#     print("enter number only")
+# except ZeroDivisionError:
+#     print("Cannot divide by zero")
+# finally:
+#     print("program ended")
+#OUTPUT
+#enter 1st number2
+# enter 2nd number3
+# 0.6666666666666666
+# program ended
+
+#enter 1st numbera
+# enter number only
+# program ended
+
+# try:
+#     num=[10,20,30]
+#     print(num[5])
+# except IndexError:
+#     print("Index not found")
+# finally:
+#     print("program complete")
+#     OUTPUT
+#     Index not found
+#     program complete
+#-----------------------------------------------
+# try:
+#     a=10
+#     b="Hello"
+#     print(a+b)
+# except TypeError:
+#     print("Invaild data type")
+# finally:
+#     print("program complete")
+
+#   output Invaild data type
+# program complete
+  #--------------------------------------------
+
+
