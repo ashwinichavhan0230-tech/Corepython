@@ -1,0 +1,35 @@
+# create new file
+# with open("file.txt","x")as file:
+#     print("file created succefully")
+
+# #write
+# file=open("file.txt","w")
+# file.write("Helloword")
+# file.close()
+
+#Read
+# file=open("file.txt","r")
+# print(file.read())
+# file.close()
+
+#append
+# file= open("file.txt","a")
+# file.write("'/nwelcome to python")
+# file.close()
+
+#append
+# with open("file.txt","w") as file:
+#     file.write("Name: Ashwini\n")
+#     file.write("Course: Python\n")
+
+#Read Lines
+# with open("file.txt", "r") as file:
+#     for line in file:
+#         print(line)
+
+#Delete
+# import os
+
+# os.remove("new.txt")
+
+# print("file deleted successfully")
