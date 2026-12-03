@@ -1,0 +1,46 @@
+#-----------------------------------------------------------------
+# #Prime number
+# # n =int(input("enter number:"))
+# if n >1:
+#     for i in range(2,n):
+#         if n % i==0:
+#          print("not prime")
+#         break
+#     else:
+#         print("prime")
+# else:
+#         print("not prime:")
+#-----------------------------------------------------------------------
+#largest number
+# a =int(input("enter first num:"))
+# b =int(input("enter second num:"))
+# c =int(input("enter third num:"))
+# if a>=b and a>=c:
+#     largest=a
+# elif b>=a and b>=c:
+#         largest=b
+# else:
+#       largest=c
+#       print("largest num:", largest) 
+#       OUTOUT 
+# enter first num:13
+# enter second num:22
+# enter third num:77
+# largest num: 77
+#-----------------------------------------------------------------------
+#   palindrome number
+n = int(input("Enter number: "))
+temp = n
+total = 0
+power = len(str(n))
+
+while n > 0:
+    digit = n % 10
+    total += digit ** power
+    n //= 10
+
+if temp == total:
+    print("Armstrong Number")
+else:
+    print("Not Armstrong")
+-----------------------------------------------------------------------------------
