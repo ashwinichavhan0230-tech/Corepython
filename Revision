@@ -1,0 +1,62 @@
+#-----------------------------------------------------------------
+# #Prime number
+# # n =int(input("enter number:"))
+# if n >1:
+#     for i in range(2,n):
+#         if n % i==0:
+#          print("not prime")
+#         break
+#     else:
+#         print("prime")
+# else:
+#         print("not prime:")
+#-----------------------------------------------------------------------
+#largest number
+# a =int(input("enter first num:"))
+# b =int(input("enter second num:"))
+# c =int(input("enter third num:"))
+# if a>=b and a>=c:
+#     largest=a
+# elif b>=a and b>=c:
+#         largest=b
+# else:
+#       largest=c
+#       print("largest num:", largest) 
+#       OUTOUT 
+# enter first num:13
+# enter second num:22
+# enter third num:77
+# largest num: 77
+#-----------------------------------------------------------------------
+#     palidrom number
+# value= input("Enter the value")
+# reversed_value = value[::-1]
+# if value == reversed_value:
+#     print("It's a palindrome")
+# else:
+#     print("It's not palindrome")
+#----------------------------------------------------
+#Armonstrong
+# num=int(input("enter number:"))
+# length = len(str(num))
+# temp = num
+# sum = 0
+# while temp >0:
+#     digit =temp % 10
+#     sum= digit ** length
+#     temp=temp // 10
+#-----------------------------------------------------------
+#fibonacci
+# n = int(input("Enter terms: "))
+
+# a, b = 0, 1
+
+# for i in range(n):
+#     print(a, end=" ")
+#     a, b = b, a + b
+# OUTPUT
+# Enter terms: 7
+# 0 1 1 2 3 5 8 
+#--------------------------------------
+
+        
