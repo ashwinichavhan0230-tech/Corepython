@@ -1,0 +1,97 @@
+#Multithreading---------------------------------------------------------------------------------------
+# # import threading
+# import time
+# class demo:
+#         def m1(self):
+#             for i in range(6):
+#                 print("m1 :",i)
+#                 time.sleep(2)
+
+#         def m2(self):
+#             for i in range(5):
+#                 print("m2 :",i)
+#                 time.sleep(2)
+        
+
+# d = demo()
+# t1= threading.Thread(target=d.m1)
+# t2= threading.Thread(target=d.m2)
+
+# t1.start()
+# t2.start()
+# print("program complete..!")
+#----------------------------------------------------------------------------
+
+#without threading
+
+# import time
+# class demo():
+#     def m1(self):
+#         for i in range(6):
+#          print("m1:",i)
+#         time.sleep(1)
+#     def m2(self):
+#         for i in range(6):
+#             print("m2:",i)
+#             time.sleep(1)
+
+# d= demo()
+# d.m1()
+# d.m2()            
+# print("complete")
+#-------------------------------------------------------------
+#singal threading
+
+# import threading
+# def demo():
+#     for i in range(6):
+#         print("Hello", i)
+
+# t1 = threading.Thread(target=demo) 
+
+# t1.start()
+# t1.join()
+
+# print("program complete")
+#--------------------------------------------------------------
+#multithreading both function
+
+# import threading
+# import time
+# def m1():
+#     for i in range(6):
+#         print("m1:",i)
+#         time.sleep(1)
+
+# def m2():
+#     for i in range(6):
+#         print("m2:",i)
+#         time.sleep(1)
+
+# t1 = threading.Thread(target=m1)
+# t2 = threading.Thread(target=m2)
+
+# t1.start()
+# t2.start()
+
+# t1.join()
+# t2.join()
+
+# print("program complete")
+# #OUTPUT
+# m1: 0
+# m2: 0
+# m1: 1
+# m2: 1
+# m1: 2
+# m2: 2
+# m1: 3
+# m2: 3
+# m1: 4
+# m2: 4
+# m1: 5
+# m2: 5
+# program complete
+#-------------------------------------------------------
+
+    
