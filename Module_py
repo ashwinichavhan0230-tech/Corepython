@@ -1,0 +1,51 @@
+#Math Module-----------------------------------------
+# import math
+
+# num = 25
+
+# print("Squ:", math.sqrt(num))
+# print("Fact:", math.factorial(5))
+# print("Pow:", math.pow(2, 3))
+# print("Ceil:", math.ceil(10.4))
+# print("Floo:", math.floor(10.8))
+# #-----------OUTPUT-----------
+
+# Squ: 5.0
+# Fact: 120
+# Pow: 8.0
+# Ceil: 11
+# Floo: 10
+
+#---------------------------------------------------------------
+#Random Module------------------------------
+# import random
+
+# print("Rnumber:", random.randint(1, 10))
+# print("R value:", random.random())
+# print("Choice:", random.choice([10, 20, 30, 40]))
+
+# #OUTPUT------------------------------------------------------
+# Rnumber: 5
+# R value: 0.2098534578622725
+# Choice: 30
+
+
+
+#---json----------------------------------------------
+# import json
+
+# student = {
+#     "name": "Ashwini",
+#     "age": 22,
+#     "course": "Python"
+# }
+
+# data = json.dumps(student)
+
+# print(data)
+# #OUTPUT-----------------------------------------
+# {"name": "Ashwini", "age": 22, "course": "Python"}
+
+
+
+
