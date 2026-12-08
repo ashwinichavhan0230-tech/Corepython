@@ -1,0 +1,69 @@
+Example 1)
+#Folder Structure------------------------------------------
+
+EmpMange/
+   emp.py
+   main.py
+
+#--emp.py-----------------------------------
+def add_emp():
+    print("Employee Added")
+
+def display_emp():
+    print("Employee Name: Ashwini")
+    print("Salary: 25000")
+
+#-----main.py---------------------------------------------
+import emp
+
+emp.add_emp()
+emp.display_emp()
+
+
+#OUTPUT
+Employee Added
+Employee Name: Ashwini
+Salary: 25000
+#---------------------------------------------------------
+
+
+
+
+Example 2)
+#---floder structure----------------------------------
+workspace/
+
+├── main.py
+
+└── MyPackage/
+    ├── __init__.py
+    ├── add.py
+    └── sub.py
+
+  #----add.py-------------------------------------------
+  def addition():
+    a = 10
+    b = 20
+    print("Addition:", a + b)
+
+    #--sub.py-------------------------------------------
+    def subtraction():
+    a = 20
+    b = 10
+    print("Subtraction:", a - b)
+
+    #---------main.py-------------------------------------------
+    from MyPackage import add, sub
+
+      add.addition()
+      sub.subtraction()
+      #----------------------------------------------------
+      OUTPUT--------------
+      Addition: 30
+      Subtraction: 10
+
+      -------------------------------------------------------------------
+
+
+
+      
