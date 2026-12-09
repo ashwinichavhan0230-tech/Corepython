@@ -1,0 +1,426 @@
+INSTITUTE MANAGEMENT SYSTEM PROJECT
+
+__Features: Student, Teacher and Course management with Add, View, Search, Update and Delete operations.
+Records are stored in CSV files.
+
+------------------Institute_Management-------------------------
+Create project folder
+
+------------------student.py--------------------
+from .person import Person
+
+class Student(Person):
+     def __init__(self, sid, name, age, course, marks):
+            super().__init__(sid, name, age)
+            self.__course = course
+            self.__marks = marks
+         
+     def display(self):
+        print("-" * 40)
+        print("Student ID :", self.get_id())
+        print("Name :", self.get_name())
+        print("Age :", self.get_age())
+        print("Course :", self.__course)
+        print("Marks :", self.__marks)
+        print("-" * 40)
+        def to_dict(self):
+            return {
+                        "ID": self.get_id(), "Name": self.get_name(),
+                        "Age": self.get_age(), "Course": self.__course,
+                        "Marks": self._mark}
+
+----------------------------teacher.py------------------------------------------------
+
+from .person import Person
+
+class Teacher(Person):
+
+    def __init__(self, tid, name, age, subject, salary):
+        super().__init__(tid, name, age)
+        self.__subject = subject
+        self.__salary = salary
+
+    def display(self):
+        print("-" * 40)
+        print("Teacher ID :", self.get_id())
+        print("Name :", self.get_name())
+        print("Age :", self.get_age())
+        print("Subject :", self.__subject)
+        print("Salary :", self.__salary)
+        print("-" * 40)
+    
+    def to_dict(self):
+        return {
+                    "ID": self.get_id(), "Name": self.get_name(),
+                   "Age": self.get_age(), "Subject": self.__subject,
+                     "Salary": self.__salary
+        }     
+    ------------------------------- course.py----------------------------------
+
+class Course:
+    def __init__(self, course_id, course_name, duration, fees):
+        self.__course_id = course_id
+        self.__course_name = course_name
+        self.__duration = duration
+        self.__fees = fees
+
+    def get_id(self):
+        return self.__course_id
+    
+    def display(self):
+        print("-" * 40)
+        print("Course ID :", self.__course_id)
+        print("Course Name :", self.__course_name)
+        print("Duration :", self.__duration)
+        print("Fees :", self.__fees)
+        print("-" * 40)
+
+    def to_dict(self):
+        return {
+                    "ID": self.__course_id, "Course Name": self.__course_name,
+                "Duration": self.__duration, "Fees":self.__fees
+                }
+
+
+----------------------------. institute_manager.py-------------------------------------------
+
+import csv
+import os
+
+
+class InstituteManager:
+
+    def __init__(self):
+        folder = os.path.dirname(os.path.abspath(__file__))
+
+        self.files = {
+            "student": (os.path.join(folder, "students.csv"),
+                        ["ID", "Name", "Age", "Course", "Marks"]),
+
+            "teacher": (os.path.join(folder, "teachers.csv"),
+                        ["ID", "Name", "Age", "Subject", "Salary"]),
+
+            "course": (os.path.join(folder, "courses.csv"),
+                       ["ID", "Course Name", "Duration", "Fees"])
+        }
+
+        for filename, fields in self.files.values():
+            if not os.path.exists(filename):
+                with open(filename, "w", newline="") as file:
+                    csv.DictWriter(file, fieldnames=fields).writeheader()
+
+    def read_records(self, kind):
+        filename, fields = self.files[kind]
+
+        with open(filename, "r", newline="") as file:
+            return list(csv.DictReader(file))
+
+    def write_records(self, kind, records):
+        filename, fields = self.files[kind]
+
+        with open(filename, "w", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(records)
+
+    def add(self, kind, obj):
+        records = self.read_records(kind)
+        new_record = obj.to_dict()
+
+        if any(row["ID"] == new_record["ID"] for row in records):
+            print("This ID already exists!")
+            return
+
+        records.append(new_record)
+        self.write_records(kind, records)
+
+        print(kind.title(), "added successfully!")
+
+    def view(self, kind):
+        records = self.read_records(kind)
+
+        if not records:
+            print("No records found.")
+            return
+
+        for row in records:
+            for key, value in row.items():
+                print(f"{key}: {value}")
+            print("-" * 30)
+
+    def search(self, kind, record_id):
+        for row in self.read_records(kind):
+            if row["ID"] == record_id:
+                print("Record found:")
+                for key, value in row.items():
+                    print(f"{key}: {value}")
+                return
+
+        print("Record not found.")
+
+    def update(self, kind, record_id):
+        records = self.read_records(kind)
+
+        for row in records:
+            if row["ID"] == record_id:
+                print("Enter new details:")
+
+                for field in row:
+                    if field != "ID":
+                        new_value = input(
+                            f"New {field} (Enter to keep old): "
+                        ).strip()
+
+                        if new_value:
+                            row[field] = new_value
+
+                self.write_records(kind, records)
+                print("Record updated successfully!")
+                return
+
+        print("Record not found.")
+
+    def delete(self, kind, record_id):
+        records = self.read_records(kind)
+
+        updated = [
+            row for row in records
+            if row["ID"] != record_id
+        ]
+
+        if len(records) == len(updated):
+            print("Record not found.")
+            return
+
+        self.write_records(kind, updated)
+        print("Record deleted successfully!")
+
+
+-----------------------------------------main.py----------------------------------------
+
+from .student import Student
+from .teacher import Teacher
+from .course import Course
+from .institute_manager import InstituteManager
+
+
+manager = InstituteManager()
+
+
+def manage(kind):
+
+    while True:
+        print(f"\n--- {kind.title()} Management ---")
+
+        print("1. Add")
+        print("2. View")
+        print("3. Search")
+        print("4. Update")
+        print("5. Delete")
+        print("6. Back")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+
+            id = input("Enter ID: ")
+            name = input("Enter Name: ")
+
+            if kind == "student":
+                age = input("Enter Age: ")
+                course = input("Enter Course: ")
+                marks = input("Enter Marks: ")
+
+                obj = Student(id, name, age, course, marks)
+
+            elif kind == "teacher":
+                age = input("Enter Age: ")
+                subject = input("Enter Subject: ")
+                salary = input("Enter Salary: ")
+
+                obj = Teacher(id, name, age, subject, salary)
+
+            else:
+                duration = input("Enter Duration: ")
+                fees = input("Enter Fees: ")
+
+                obj = Course(id, name, duration, fees)
+
+            manager.add(kind, obj)
+
+        elif choice == "2":
+            manager.view(kind)
+
+        elif choice == "3":
+            record_id = input("Enter ID: ")
+            manager.search(kind, record_id)
+
+        elif choice == "4":
+            record_id = input("Enter ID: ")
+            manager.update(kind, record_id)
+
+        elif choice == "5":
+            record_id = input("Enter ID: ")
+            manager.delete(kind, record_id)
+
+        elif choice == "6":
+            break
+
+        else:
+            print("Invalid choice!")
+
+
+while True:
+
+    print("\n===== INSTITUTE MANAGEMENT SYSTEM =====")
+    print("1. Student Management")
+    print("2. Teacher Management")
+    print("3. Course Management")
+    print("4. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        manage("student")
+
+    elif choice == "2":
+        manage("teacher")
+
+    elif choice == "3":
+        manage("course")
+
+    elif choice == "4":
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice!")
+
+------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------
+****************OUTPUT*************
+
+===== INSTITUTE MANAGEMENT SYSTEM =====
+1. Student Management
+2. Teacher Management
+3. Course Management
+4. Exit
+Enter choice: 1
+
+--- Student Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 1
+Enter ID: 12
+Enter Name: khushi
+Enter Age: 20
+Enter Course: Eng
+Enter Marks: 122
+-------------------------------------------------------
+===== INSTITUTE MANAGEMENT SYSTEM =====
+1. Student Management
+2. Teacher Management
+3. Course Management
+4. Exit
+Enter choice: 2
+
+--- Teacher Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 1
+Enter ID: 11
+Enter Name: Anup sir
+Enter Age: 30
+Enter Subject: math
+Enter Salary: 40000
+Teacher added successfully!
+
+--- Teacher Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 2
+ID: 11
+Name: Anup sir
+Age: 30
+Subject: math
+Salary: 40000
+------------------------------
+
+--- Teacher Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 4
+Enter ID: 11
+Enter new details:
+New Name (Enter to keep old): abc
+New Age (Enter to keep old): 43
+New Subject (Enter to keep old): sci
+New Salary (Enter to keep old): 30000
+Record updated successfully!
+
+--- Teacher Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 2
+ID: 11
+Name: abc
+Age: 43
+Subject: sci
+Salary: 30000
+------------------------------
+
+===== INSTITUTE MANAGEMENT SYSTEM =====
+1. Student Management
+2. Teacher Management
+3. Course Management
+4. Exit
+Enter choice: 3
+
+--- Course Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 1
+Enter ID: 34
+Enter Name: QRS
+Enter Duration: XXXXX
+Enter Fees: 3000000
+Course added successfully!
+
+--- Course Management ---
+1. Add
+2. View
+3. Search
+4. Update
+5. Delete
+6. Back
+Enter choice: 2
+ID: 34
+Course Name: QRS
+Duration: XXXXX
+Fees: 3000000
+------------------------------
+
