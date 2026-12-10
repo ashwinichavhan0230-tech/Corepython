@@ -1,0 +1,85 @@
+---------------------------checkk connection----------------------------
+# # import mysql.connector
+
+# # con = mysql.connector.connect(
+# #     host="localhost",
+# #     user="root",
+# #     password="root",
+# #     database="students"
+# # )
+
+# # if con.is_connected():
+# #     print("Database Connected Successfully")
+
+# # con.close()
+
+# # OUTPUT
+# # Database Connected Successfully
+
+---------------------------------Insert table--------------------------------
+# import mysql.connector
+
+# con = mysql.connector.connect(
+#     host="localhost",
+#     user="root",
+#     password="root",
+#     database="students"
+# )
+
+# cur = con.cursor()
+
+# cur.execute("INSERT INTO student VALUES (1, 'Ashwini', 22, 'Java')")
+# con.commit()
+
+# print("Data Inserted Successfully")
+
+# con.close()
+# Output
+# Data Inserted Successfully
+----------------------------------------------------------------
+mysql> SELECT * FROM students;
++------+---------+------+--------+
+| id   | name    | age  | course |
++------+---------+------+--------+
+|    1 | Ashwini |   22 | Python |
+|    2 | Priya   |   21 | Java   |
++------+---------+------+--------+
+-----------------------------------------------------------------------------------
+Example-------------
+
+
+import mysql.connector
+
+try:
+    con = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="root",
+        database="students",
+        port=3306
+    )
+
+    print("Database Connected Successfully")
+
+    cur = con.cursor()
+
+    cur.execute("SELECT * FROM student")
+
+    for row in cur.fetchall():
+        print(row)
+
+    con.close()
+
+except mysql.connector.Error as e:
+    print("Error:", e)
+-------------------------------------------------
+Output
+
+Database Connected Successfully
+(1, 'Ashwini', 22, 'Python')
+(2, 'Priya', 21, 'Java')
+(3, 'Rahul', 23, 'Python')
+
+
+-------------------------------------------------------------------
+
