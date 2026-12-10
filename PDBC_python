@@ -76,9 +76,6 @@ except mysql.connector.Error as e:
 Output
 
 Database Connected Successfully
-(1, 'Ashwini', 22, 'Python')
-(2, 'Priya', 21, 'Java')
-(3, 'Rahul', 23, 'Python')
 
 
 -------------------------------------------------------------------
